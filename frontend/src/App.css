@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap');
+
+:root {
+  --navy-bg: #020617;
+  --gold-primary: #fbbf24;
+  --gold-neon: #ffaa00;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #10b981;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--navy-bg);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevents horizontal scroll */
+  overflow-y: auto;
+}
+
+/* --- BACKGROUND WRAPPER --- */
+.background-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 40%, #1e293b 0%, #020617 80%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* --- NEON LINES --- */
+.swoosh-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Intense Gold Neon Glow */
+.gold-neon {
+  stroke: #fbbf24;
+  stroke-width: 3; /* Thicker for visibility */
+  fill: none;
+  /* Double drop-shadow for bloom effect */
+  filter: drop-shadow(0 0 4px #fbbf24) drop-shadow(0 0 8px #d97706) drop-shadow(0 0 15px #f59e0b);
+  opacity: 0.9;
+  animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+/* Cyan Neon Glow */
+.cyan-neon {
+  stroke: #22d3ee;
+  stroke-width: 2;
+  fill: none;
+  filter: drop-shadow(0 0 4px #22d3ee) drop-shadow(0 0 10px #06b6d4);
+  opacity: 0.6;
+}
+
+@keyframes pulseGlow {
+  0% { opacity: 0.7; filter: drop-shadow(0 0 4px #fbbf24); }
+  100% { opacity: 1; filter: drop-shadow(0 0 4px #fbbf24) drop-shadow(0 0 15px #f59e0b); }
+}
+
+/* --- SHOOTING STARS --- */
+.star-container {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.shooting-star {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(-45deg, rgba(255,255,255,1), rgba(255,255,255,0));
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1));
+  opacity: 0;
+  animation: shoot 4s linear infinite;
+}
+
+/* Star Animation Path */
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-45deg);
+    opacity: 1;
+    width: 0;
+  }
+  15% {
+    opacity: 1;
+    width: 100px; /* Length of the tail */
+  }
+  30% {
+    opacity: 0;
+    width: 0;
+    transform: translateX(-200px) translateY(200px) rotate(-45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-200px) translateY(200px) rotate(-45deg);
+  }
+}
+
+/* --- LAYOUT --- */
+.page-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0 20px;
+}
+
+/* --- TYPOGRAPHY (Sleek & Fitting) --- */
+.main-heading {
+  font-family: 'Outfit', sans-serif;
+  /* Adjusted clamp to ensure it fits on screen without overflowing */
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem); 
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5); /* Lift text off background */
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #67e8f9 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.hero-sub {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 35px;
+  line-height: 1.6;
+  text-align: center;
+  font-weight: 400;
+}
+
+/* --- COMPONENT STYLES --- */
+
+/* Navbar */
+.nav {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 20px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+.nav-links a:hover { color: white; transition: 0.3s; }
+
+/* Buttons */
+.btn-primary {
+  all: unset;
+  background: white;
+  color: #020617;
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.4);
+}
+
+.coach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  backdrop-filter: blur(10px);
+}
+
+/* Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px;
+}
+
+/* Animations */
+.view-animate {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.footer-text {
+  margin-top: auto;
+  padding: 30px 0;
+  font-size: 11px;
+  color: #475569;
+  text-align: center;
+}
